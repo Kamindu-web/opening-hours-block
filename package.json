@@ -1,0 +1,29 @@
+{
+	"name": "opening-hours-block",
+	"version": "1.0.0",
+	"private": true,
+	"description": "A WordPress block that shows weekly opening hours with a live open/closed status.",
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"build": "wp-scripts build --experimental-modules",
+		"start": "wp-scripts start --experimental-modules",
+		"lint": "wp-scripts lint-js src tests && wp-scripts lint-style \"src/**/*.scss\"",
+		"test:js": "vitest run",
+		"test:php": "wp-playground-cli php --wordpress-install-mode=do-not-attempt-installing --skip-sqlite-setup --mount=.:/plugin -- /plugin/tests/schedule-test.php",
+		"test": "npm run test:js && npm run test:php",
+		"playground": "wp-playground-cli server --mount=.:/wordpress/wp-content/plugins/opening-hours-block --blueprint=tests/blueprint.json"
+	},
+	"devDependencies": {
+		"@wordpress/block-editor": "20.1.0",
+		"@wordpress/blocks": "17.2.0",
+		"@wordpress/components": "45.0.0",
+		"@wordpress/date": "6.2.0",
+		"@wordpress/i18n": "7.2.0",
+		"@wordpress/icons": "21.0.0",
+		"@wordpress/interactivity": "8.2.0",
+		"@wordpress/scripts": "37.2.0",
+		"@wp-playground/cli": "3.1.67",
+		"vite": "8.4.0",
+		"vitest": "5.1.2"
+	}
+}
