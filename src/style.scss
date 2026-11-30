@@ -1,0 +1,60 @@
+.kd-hours {
+	max-width: 28rem;
+
+	&.alignwide {
+		max-width: none;
+	}
+
+	&__status {
+		font-weight: 600;
+		margin: 0 0 0.75em;
+
+		&::before {
+			background: #b32d2e;
+			border-radius: 50%;
+			content: "";
+			display: inline-block;
+			height: 0.6em;
+			margin-inline-end: 0.5em;
+			width: 0.6em;
+		}
+
+		&.is-open::before {
+			background: #00803c;
+		}
+
+		&[hidden] {
+			display: none;
+		}
+	}
+
+	&__list {
+		margin: 0;
+	}
+
+	&__row {
+		border-block-end: 1px solid color-mix(in srgb, currentcolor 15%, transparent);
+		display: flex;
+		gap: 1em;
+		justify-content: space-between;
+		padding-block: 0.4em;
+
+		&[aria-current="date"] {
+			font-weight: 700;
+		}
+
+		dt {
+			font-weight: inherit;
+		}
+
+		dd {
+			margin: 0;
+			text-align: end;
+		}
+	}
+
+	&__time {
+		display: block;
+		font-variant-numeric: tabular-nums;
+	}
+}

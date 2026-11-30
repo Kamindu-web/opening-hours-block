@@ -1,0 +1,41 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "kamindu/opening-hours",
+	"version": "1.0.0",
+	"title": "Opening Hours",
+	"category": "widgets",
+	"icon": "clock",
+	"description": "Weekly opening hours with a live open or closed status.",
+	"keywords": [ "hours", "business", "schedule" ],
+	"textdomain": "opening-hours-block",
+	"attributes": {
+		"hours": {
+			"type": "object",
+			"default": {
+				"mon": [ { "open": "09:00", "close": "17:00" } ],
+				"tue": [ { "open": "09:00", "close": "17:00" } ],
+				"wed": [ { "open": "09:00", "close": "17:00" } ],
+				"thu": [ { "open": "09:00", "close": "17:00" } ],
+				"fri": [ { "open": "09:00", "close": "17:00" } ],
+				"sat": [],
+				"sun": []
+			}
+		},
+		"showStatus": { "type": "boolean", "default": true }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "wide" ],
+		"color": { "text": true, "background": true, "gradients": true },
+		"spacing": { "margin": true, "padding": true },
+		"typography": { "fontSize": true, "lineHeight": true },
+		"interactivity": true
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}
