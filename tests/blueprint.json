@@ -1,0 +1,18 @@
+{
+	"landingPage": "/?page_id=2",
+	"login": true,
+	"steps": [
+		{
+			"step": "setSiteOptions",
+			"options": { "timezone_string": "Asia/Colombo", "time_format": "g:i A" }
+		},
+		{
+			"step": "activatePlugin",
+			"pluginPath": "opening-hours-block/opening-hours-block.php"
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require '/wordpress/wp-load.php'; wp_update_post( array( 'ID' => 2, 'post_title' => 'Opening hours demo', 'post_content' => '<!-- wp:kamindu/opening-hours /-->' ) );"
+		}
+	]
+}
